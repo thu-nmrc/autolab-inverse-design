@@ -8,7 +8,7 @@
 - API 与前端入口
 - run bundle / package 的语义
 
-如果你第一次接触项目，建议先看 [README.md](README.md)。
+如果你第一次接触项目，建议先看 [README.md](../README.md)。
 
 ## 1. 常用命令
 

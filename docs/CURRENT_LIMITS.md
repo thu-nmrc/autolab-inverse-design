@@ -4,7 +4,7 @@
 
 如果你正在准备公开仓库首页、对外介绍页或发布文案，建议与以下文档配合阅读：
 
-- [README.md](README.md)
+- [README.md](../README.md)
 - [FAQ.md](FAQ.md)
 - [ROADMAP.md](ROADMAP.md)
 

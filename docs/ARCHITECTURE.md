@@ -1,7 +1,7 @@
 # Architecture Guide
 
 本文档说明 AutoLab 当前的工程结构和实现范围。  
-如果你第一次接触项目，建议先看 [README.md](README.md)；如果你想直接上手，优先看 [USAGE_GUIDE.md](USAGE_GUIDE.md)。
+如果你第一次接触项目，建议先看 [README.md](../README.md)；如果你想直接上手，优先看 [USAGE_GUIDE.md](USAGE_GUIDE.md)。
 
 ## 1. 工程结构
 

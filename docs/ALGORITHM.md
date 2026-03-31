@@ -4,7 +4,7 @@
 
 如果你是第一次接触这个仓库，建议先读：
 
-- [README.md](README.md)
+- [README.md](../README.md)
 - [CURRENT_LIMITS.md](CURRENT_LIMITS.md)
 - [FAQ.md](FAQ.md)
 

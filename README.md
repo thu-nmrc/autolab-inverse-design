@@ -90,7 +90,7 @@ Optional boosting models:
 python3 -m pip install -r requirements-boosting.txt
 ```
 
-More dependency details are documented in [REQUIREMENTS.md](REQUIREMENTS.md).
+More dependency details are documented in [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md).
 
 ## Project Status
 
@@ -109,18 +109,18 @@ It is not yet:
 - a full laboratory automation system
 - a mature industrial execution stack
 
-For scope, limitations, and tradeoffs, see [CURRENT_LIMITS.md](CURRENT_LIMITS.md) and [FAQ.md](FAQ.md).
+For scope, limitations, and tradeoffs, see [docs/CURRENT_LIMITS.md](docs/CURRENT_LIMITS.md) and [docs/FAQ.md](docs/FAQ.md).
 
 ## Documentation
 
-- Getting started with commands, data formats, APIs, and task lifecycle: [USAGE_GUIDE.md](USAGE_GUIDE.md)
-- System structure and module boundaries: [ARCHITECTURE.md](ARCHITECTURE.md)
-- Algorithm design, model zoo, and optimizer behavior: [ALGORITHM.md](ALGORITHM.md)
-- Current limitations and intended scope: [CURRENT_LIMITS.md](CURRENT_LIMITS.md)
-- Common questions: [FAQ.md](FAQ.md)
+- Getting started with commands, data formats, APIs, and task lifecycle: [docs/USAGE_GUIDE.md](docs/USAGE_GUIDE.md)
+- System structure and module boundaries: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- Algorithm design, model zoo, and optimizer behavior: [docs/ALGORITHM.md](docs/ALGORITHM.md)
+- Current limitations and intended scope: [docs/CURRENT_LIMITS.md](docs/CURRENT_LIMITS.md)
+- Common questions: [docs/FAQ.md](docs/FAQ.md)
 - Contributing guidelines: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Security policy: [SECURITY.md](SECURITY.md)
-- Roadmap: [ROADMAP.md](ROADMAP.md)
+- Roadmap: [docs/ROADMAP.md](docs/ROADMAP.md)
 
 ## Development Checks
 

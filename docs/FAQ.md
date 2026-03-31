@@ -2,7 +2,7 @@
 
 如果你在看公开仓库首页，建议按这个顺序阅读：
 
-1. [README.md](README.md)
+1. [README.md](../README.md)
 2. [CURRENT_LIMITS.md](CURRENT_LIMITS.md)
 3. [ROADMAP.md](ROADMAP.md)
 

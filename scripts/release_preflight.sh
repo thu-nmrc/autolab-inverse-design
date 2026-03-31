@@ -7,9 +7,9 @@ cd "$ROOT_DIR"
 
 echo "[1/6] checking for hard-coded local absolute paths"
 if rg -n '/Users/gsdata/quant-inverse-system|/Users/gsdata/' \
-  README.md REQUIREMENTS.md CONTRIBUTING.md CURRENT_LIMITS.md FAQ.md \
-  ALGORITHM.md ARCHITECTURE.md USAGE_GUIDE.md \
-  ROADMAP.md SECURITY.md CHANGELOG.md \
+  README.md docs/REQUIREMENTS.md CONTRIBUTING.md docs/CURRENT_LIMITS.md docs/FAQ.md \
+  docs/ALGORITHM.md docs/ARCHITECTURE.md docs/USAGE_GUIDE.md \
+  docs/ROADMAP.md SECURITY.md CHANGELOG.md \
   Makefile src; then
   echo "Found hard-coded local absolute paths."
   exit 1
@@ -21,25 +21,27 @@ import os, re, sys
 
 files = [
     "README.md",
-    "ARCHITECTURE.md",
-    "USAGE_GUIDE.md",
+    "docs/ARCHITECTURE.md",
+    "docs/USAGE_GUIDE.md",
     "CONTRIBUTING.md",
-    "FAQ.md",
-    "CURRENT_LIMITS.md",
-    "ALGORITHM.md",
-    "ROADMAP.md",
+    "docs/FAQ.md",
+    "docs/CURRENT_LIMITS.md",
+    "docs/ALGORITHM.md",
+    "docs/ROADMAP.md",
     "SECURITY.md",
     "CHANGELOG.md",
 ]
 pattern = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 missing = []
 for path in files:
+    base_dir = os.path.dirname(path) or "."
     text = open(path, "r", encoding="utf-8").read()
     for match in pattern.finditer(text):
         target = match.group(1)
         if target.startswith(("http://", "https://", "#", "mailto:")):
             continue
-        if not os.path.exists(target):
+        resolved = os.path.normpath(os.path.join(base_dir, target))
+        if not os.path.exists(resolved):
             missing.append((path, target))
 if missing:
     for path, target in missing:

@@ -4,7 +4,7 @@
 
 建议配合阅读：
 
-- [README.md](README.md)
+- [README.md](../README.md)
 - [CURRENT_LIMITS.md](CURRENT_LIMITS.md)
 
 ## 当前阶段
