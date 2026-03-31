@@ -1,12 +1,12 @@
 # FAQ
 
-如果你在看公开仓库首页，建议按这个顺序阅读：
+如果你是第一次访问这个仓库，建议按这个顺序阅读：
 
 1. [README.md](../README.md)
 2. [CURRENT_LIMITS.md](CURRENT_LIMITS.md)
 3. [ROADMAP.md](ROADMAP.md)
 
-这份 FAQ 主要回答“这个项目适不适合我、当前到底做到哪一步”。
+这份 FAQ 主要回答“这个项目适不适合我、它和常见工具有什么区别、当前成熟度如何”。
 
 ## 1. AutoLab 是什么
 

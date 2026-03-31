@@ -18,6 +18,19 @@ It combines:
 - API, CLI, dashboard, and demo interfaces
 - an extensible model zoo and optimizer backend layer
 
+## How It Works
+
+```mermaid
+flowchart LR
+    A["Define target and parameter space"] --> B["Generate candidate experiments"]
+    B --> C["Run experiments in the real world"]
+    C --> D["Record observations and diagnostics"]
+    D --> E["Retrain models and update strategy"]
+    E --> B
+```
+
+In practice, AutoLab helps teams move from "what should we try next?" to a repeatable loop of propose, observe, learn, and refine.
+
 ## What You Can Do
 
 - Define an optimization task with a target value and bounded parameter space.
@@ -25,6 +38,13 @@ It combines:
 - Compare surrogate models and uncertainty signals across iterations.
 - Use the web demo and dashboard to inspect convergence and workflow state.
 - Extend storage, optimizer backends, and delivery connectors for your own workflows.
+
+## Typical Use Cases
+
+- materials and formulation optimization
+- battery, chemistry, and reaction-condition search
+- process parameter tuning for expensive experiments
+- internal R&D tooling for closed-loop decision support
 
 ## Quick Start
 
@@ -113,6 +133,7 @@ For scope, limitations, and tradeoffs, see [docs/CURRENT_LIMITS.md](docs/CURRENT
 
 ## Documentation
 
+- Start here: [docs/README.md](docs/README.md)
 - Getting started with commands, data formats, APIs, and task lifecycle: [docs/USAGE_GUIDE.md](docs/USAGE_GUIDE.md)
 - System structure and module boundaries: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - Algorithm design, model zoo, and optimizer behavior: [docs/ALGORITHM.md](docs/ALGORITHM.md)

@@ -7,7 +7,7 @@ cd "$ROOT_DIR"
 
 echo "[1/6] checking for hard-coded local absolute paths"
 if rg -n '/Users/gsdata/quant-inverse-system|/Users/gsdata/' \
-  README.md docs/REQUIREMENTS.md CONTRIBUTING.md docs/CURRENT_LIMITS.md docs/FAQ.md \
+  README.md docs/README.md docs/REQUIREMENTS.md CONTRIBUTING.md docs/CURRENT_LIMITS.md docs/FAQ.md \
   docs/ALGORITHM.md docs/ARCHITECTURE.md docs/USAGE_GUIDE.md \
   docs/ROADMAP.md SECURITY.md CHANGELOG.md \
   Makefile src; then
@@ -21,6 +21,7 @@ import os, re, sys
 
 files = [
     "README.md",
+    "docs/README.md",
     "docs/ARCHITECTURE.md",
     "docs/USAGE_GUIDE.md",
     "CONTRIBUTING.md",
