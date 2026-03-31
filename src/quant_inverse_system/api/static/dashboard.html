@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoLab Workspace</title>
+    <link rel="stylesheet" href="/assets/dashboard.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block reveal">
+          <p id="sidebarSubtitle" class="eyebrow">面向实验与工业优化的自动设计平台</p>
+          <h1>AutoLab</h1>
+          <p id="brandDescription" class="muted">
+            实验与工业优化工作台。查看任务状态、批次执行、模型表现和实验流水。
+          </p>
+        </div>
+
+        <div class="task-switcher reveal" style="--delay: 0.08s">
+          <div class="builder-actions">
+            <button id="dashboardLangZhBtn" class="ghost-button" type="button">中文</button>
+            <button id="dashboardLangEnBtn" class="ghost-button" type="button">EN</button>
+          </div>
+          <label id="projectSelectLabel" for="projectSelect">项目</label>
+          <select id="projectSelect"></select>
+          <button id="refreshProjectsBtn" class="ghost-button">刷新项目</button>
+          <label id="taskSelectLabel" for="taskSelect">任务</label>
+          <select id="taskSelect"></select>
+          <button id="refreshTasksBtn" class="ghost-button">刷新任务</button>
+        </div>
+
+        <div class="sidebar-section reveal" style="--delay: 0.14s">
+          <div class="section-heading">
+            <span id="projectDirectoryLabel">项目目录</span>
+            <span id="projectCount" class="tiny-chip">0</span>
+          </div>
+          <div id="projectList" class="task-list"></div>
+          <div class="filter-grid template-override-grid">
+            <input id="projectIdInput" type="text" placeholder="新 project_id" />
+            <input id="projectNameInput" type="text" placeholder="新项目名称" />
+          </div>
+          <textarea id="projectDescriptionInput" class="task-config-input compact-input" spellcheck="false" placeholder="项目描述"></textarea>
+          <div class="filter-actions">
+            <button id="createProjectBtn" class="ghost-button">创建项目</button>
+          </div>
+        </div>
+
+        <div class="sidebar-section reveal" style="--delay: 0.17s">
+          <div class="section-heading">
+            <span id="taskDirectoryLabel">任务目录</span>
+            <span id="taskCount" class="tiny-chip">0</span>
+          </div>
+          <div id="taskList" class="task-list"></div>
+        </div>
+
+        <div class="sidebar-section reveal" style="--delay: 0.2s">
+          <div class="section-heading">
+            <span id="experimentFilterLabel">实验过滤</span>
+          </div>
+          <div class="filter-grid">
+            <input id="filterBatchNo" type="text" placeholder="批次号" />
+            <input id="filterEquipmentId" type="text" placeholder="设备 ID" />
+            <input id="filterOperator" type="text" placeholder="操作者" />
+            <input id="filterTag" type="text" placeholder="标签" />
+          </div>
+          <div class="filter-actions">
+            <button id="applyFiltersBtn">应用过滤</button>
+            <button id="clearFiltersBtn" class="ghost-button">清空</button>
+          </div>
+        </div>
+
+        <div class="sidebar-section reveal" style="--delay: 0.26s">
+          <div class="section-heading">
+            <span id="taskCreateLabel">任务创建</span>
+          </div>
+          <select id="taskTemplateSelect"></select>
+          <div id="templateSummary" class="template-summary muted">选择模板后可载入预置场景。</div>
+          <div class="filter-grid template-override-grid">
+            <input id="templateTaskIdInput" type="text" placeholder="覆盖 task_id" />
+            <input id="templateTaskNameInput" type="text" placeholder="覆盖 task_name" />
+            <input id="templateTargetYInput" type="number" step="any" placeholder="覆盖 target_y" />
+          </div>
+          <div class="filter-actions">
+            <button id="loadTemplateBtn" class="ghost-button">默认模板</button>
+            <button id="loadCatalogTemplateBtn" class="ghost-button">载入模板库</button>
+            <button id="loadCurrentConfigBtn" class="ghost-button">载入当前任务</button>
+          </div>
+          <div class="builder-shell">
+            <div class="builder-head">
+              <div>
+                <p id="builderEyebrow" class="eyebrow">任务建模</p>
+                <strong id="builderTitle">结构化编辑</strong>
+              </div>
+              <div class="builder-actions">
+                <button id="refreshBuilderBtn" class="ghost-button">从 JSON 刷新</button>
+                <button id="formatJsonBtn" class="ghost-button">格式化 JSON</button>
+              </div>
+            </div>
+            <div id="builderError" class="validation-summary muted">变量、约束和默认实验字段会和 JSON 同步。</div>
+            <div id="basicSettingsEditor" class="guided-section"></div>
+            <div class="guided-section">
+              <div class="builder-subhead">
+                <span id="variablesLabel">变量</span>
+                <button id="addVariableBtn" class="ghost-button">添加变量</button>
+              </div>
+              <div id="variablesEditor" class="guided-stack"></div>
+            </div>
+            <div class="guided-section">
+              <div class="builder-subhead">
+                <span id="constraintsLabel">约束</span>
+                <button id="addConstraintBtn" class="ghost-button">添加约束</button>
+              </div>
+              <div id="constraintsEditor" class="guided-stack"></div>
+            </div>
+            <div class="guided-section">
+              <div class="builder-subhead">
+                <span id="defaultObservationLabel">默认结果模板</span>
+              </div>
+              <div id="defaultObservationEditor" class="guided-stack"></div>
+            </div>
+            <div class="guided-section">
+              <div class="builder-subhead">
+                <span id="modelZooLabel">模型池</span>
+                <button id="modelZooDefaultBtn" class="ghost-button" type="button">默认池</button>
+              </div>
+              <div id="modelZooSummary" class="validation-summary muted">尚未显式指定模型池，将使用系统默认模型池。</div>
+              <div class="builder-actions model-zoo-actions">
+                <button id="modelZooSelectAllBtn" class="ghost-button" type="button">全选可用</button>
+                <button id="modelZooClearBtn" class="ghost-button" type="button">清空</button>
+              </div>
+              <div class="builder-actions model-zoo-actions booster-actions">
+                <button id="modelZooIndustrialBoostersBtn" class="ghost-button" type="button">工业 Boosters</button>
+                <button id="modelZooBoosterUpgradesBtn" class="ghost-button" type="button">新增 Boosters</button>
+              </div>
+              <div id="modelZooEditor" class="guided-stack"></div>
+            </div>
+          </div>
+          <textarea
+            id="taskConfigInput"
+            class="task-config-input"
+            spellcheck="false"
+            placeholder='{"task_id":"new-task","task_name":"New Task",...}'
+          ></textarea>
+          <div class="filter-actions">
+            <button id="validateTaskBtn" class="ghost-button">校验配置</button>
+            <button id="createTaskBtn">创建任务</button>
+          </div>
+          <div id="taskValidationSummary" class="validation-summary muted">校验结果会显示在这里。</div>
+          <div id="taskValidationPreview" class="validation-preview"></div>
+          <div id="taskCreateFeedback" class="action-feedback muted">粘贴配置 JSON 后即可创建任务。</div>
+          <div class="guided-section">
+            <div class="builder-subhead">
+              <span id="configVersionsLabel">配置版本</span>
+              <button id="refreshConfigVersionsBtn" class="ghost-button">刷新</button>
+            </div>
+            <div id="configVersionList" class="guided-stack"></div>
+            <div id="configDiffPanel" class="validation-preview"></div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <section class="workspace-top topbar-shell reveal">
+          <div class="title-zone">
+            <p id="workspaceEyebrow" class="eyebrow">研究执行工作台</p>
+            <h2 id="taskTitle">选择一个任务</h2>
+          </div>
+          <div class="toolbar">
+            <a href="/demo" class="ghost-button toolbar-link">项目介绍</a>
+            <button id="refreshDashboardBtn">刷新控制台</button>
+          </div>
+        </section>
+
+        <section class="hero-panel mission-hero reveal" style="--delay: 0.08s">
+          <div class="hero-left">
+            <div class="status-line">
+              <span id="statusBeacon" class="status-beacon"></span>
+              <span id="taskStatusText">未加载</span>
+            </div>
+            <p id="taskSubtitle" class="hero-copy">
+              等待任务数据。选择左侧任务后，控制台会展示最新批次、成本和模型判断。
+            </p>
+          </div>
+          <div class="hero-right" id="summaryMetrics"></div>
+        </section>
+
+        <section class="content-grid command-grid reveal" style="--delay: 0.11s">
+          <div class="panel operations-panel">
+            <div class="panel-head">
+              <div>
+                <p id="controlSurfaceEyebrow" class="eyebrow">任务控制</p>
+                <h3 id="operationsTitle">任务操作</h3>
+              </div>
+              <span id="pendingCount" class="tiny-chip">0</span>
+            </div>
+            <div class="action-bar">
+              <button id="bootstrapBtn">Bootstrap</button>
+              <button id="proposeBtn">Propose</button>
+              <select id="observationPresetSelect"></select>
+              <button id="draftObservationsBtn" class="ghost-button">生成 Observation 草稿</button>
+              <button id="submitObservationsBtn">提交 Observation</button>
+            </div>
+            <div class="action-bar secondary-actions">
+              <button id="downloadPendingCsvBtn" class="ghost-button">导出 Proposal CSV</button>
+              <button id="downloadExperimentsCsvBtn" class="ghost-button">导出 Experiment CSV</button>
+              <button id="downloadProjectLedgerCsvBtn" class="ghost-button">导出 Project Ledger</button>
+              <button id="downloadObservationTemplateCsvBtn" class="ghost-button">导出 Observation 模板</button>
+              <button id="importObservationFileBtn" class="ghost-button">导入 Observation 文件</button>
+              <button id="confirmObservationImportBtn" class="ghost-button">确认 CSV 导入</button>
+              <input id="observationFileInput" type="file" accept=".json,.csv" hidden />
+            </div>
+            <div id="actionFeedback" class="action-feedback muted">选择任务后可执行操作。</div>
+            <div id="observationImportPreview" class="validation-preview"></div>
+            <div class="panel-head compact-head">
+              <div>
+                <p id="executionChecklistEyebrow" class="eyebrow">Execution Checklist</p>
+                <h3 id="executionChecklistTitle">执行清单</h3>
+              </div>
+            </div>
+            <div id="executionChecklist" class="execution-checklist"></div>
+            <div class="panel-head compact-head">
+              <div>
+                <p id="optimizerPreviewEyebrow" class="eyebrow">Optimizer Preview</p>
+                <h3 id="optimizerPreviewTitle">优化器预览</h3>
+              </div>
+            </div>
+            <div id="optimizerPreviewPanel" class="records-table"></div>
+            <div class="panel-head compact-head">
+              <div>
+                <p id="pendingProposalsEyebrow" class="eyebrow">Pending Proposals</p>
+                <h3 id="pendingProposalsTitle">待执行提议</h3>
+              </div>
+            </div>
+            <div id="pendingProposalTable" class="records-table"></div>
+            <div class="panel-head compact-head">
+              <div>
+                <p id="runSessionsEyebrow" class="eyebrow">Run Sessions</p>
+                <h3 id="runSessionsTitle">运行会话</h3>
+              </div>
+            </div>
+            <div id="runSessionTable" class="records-table"></div>
+            <div class="panel-head compact-head">
+              <div>
+                <p id="runBundleEyebrow" class="eyebrow">Run Bundle</p>
+                <h3 id="runBundleTitle">执行包详情</h3>
+              </div>
+              <span id="runBundleStatus" class="tiny-chip">未打开</span>
+            </div>
+            <div id="runBundlePanel" class="run-bundle-panel"></div>
+            <div class="panel-head compact-head">
+              <div>
+                <p id="eventTimelineEyebrow" class="eyebrow">Event Timeline</p>
+                <h3 id="eventTimelineTitle">动作时间线</h3>
+              </div>
+            </div>
+            <div id="eventTimeline" class="event-timeline"></div>
+            <div class="panel-head compact-head">
+              <div>
+                <p id="observationDraftEyebrow" class="eyebrow">结果录入</p>
+                <h3 id="observationDraftTitle">录入区</h3>
+              </div>
+            </div>
+            <textarea
+              id="observationInput"
+              class="observation-input"
+              spellcheck="false"
+              placeholder='[{"proposal_id":"...","y_real":81.2,"batch_no":"B-001"}]'
+            ></textarea>
+          </div>
+
+          <div class="panel dark-panel inspector-panel">
+            <div class="panel-head">
+              <div>
+                <p id="modelDiagnosticsEyebrow" class="eyebrow">Model Diagnostics</p>
+                <h3 id="modelDiagnosticsTitle">模型表现</h3>
+              </div>
+            </div>
+            <div id="taskModelZooSummary" class="model-zoo-summary"></div>
+            <div class="panel-head compact-head">
+              <div>
+                <p id="modelCatalogEyebrow" class="eyebrow">Model Catalog</p>
+                <h3 id="modelCatalogTitle">模型目录</h3>
+              </div>
+            </div>
+            <div id="modelCatalogPanel" class="catalog-panel"></div>
+            <div id="modelMetrics" class="metrics-stack"></div>
+          </div>
+        </section>
+
+        <section class="content-grid report-grid reveal" style="--delay: 0.14s">
+          <div class="panel report-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Iteration Report</p>
+                <h3 id="iterationReportTitle">批次执行</h3>
+              </div>
+              <select id="iterationSelect"></select>
+            </div>
+            <div id="iterationOverview" class="iteration-overview"></div>
+            <div id="iterationRecords" class="records-table"></div>
+          </div>
+        </section>
+
+        <section class="panel ledger-panel reveal" style="--delay: 0.2s">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Experiment Ledger</p>
+              <h3 id="experimentLedgerTitle">实验流水</h3>
+            </div>
+            <span id="experimentCount" class="tiny-chip">0</span>
+          </div>
+          <div id="experimentTable" class="records-table"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/assets/dashboard.js"></script>
+  </body>
+  </html>

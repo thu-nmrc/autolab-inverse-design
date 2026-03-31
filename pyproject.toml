@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quant-inverse-system"
+version = "0.1.0"
+description = "Closed-loop inverse optimization and experiment orchestration system"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+keywords = ["optimization", "bayesian-optimization", "experiment-design", "materials-informatics", "autolab"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Chemistry",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = [
+  "numpy>=1.24,<3",
+  "scikit-learn>=1.4",
+]
+
+[project.optional-dependencies]
+api = [
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+]
+boosting = [
+  "xgboost>=2.0",
+  "lightgbm>=4.0",
+  "catboost>=1.2",
+]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+quant-inverse-system = "quant_inverse_system.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"quant_inverse_system.api" = ["static/*"]

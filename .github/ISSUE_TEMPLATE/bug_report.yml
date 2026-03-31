@@ -1,0 +1,67 @@
+name: Bug report
+description: Report a reproducible defect in AutoLab.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先确认问题可以稳定复现，并尽量提供最小复现信息。
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: 用一句话描述问题。
+      placeholder: Dashboard action fails after loading a task report
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: 实际发生了什么。
+      placeholder: 点击某个按钮后返回错误，或页面表现与预期不一致。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: 你原本期待的行为。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      description: 提供最小复现步骤。
+      placeholder: |
+        1. 初始化 demo task
+        2. 打开 dashboard
+        3. 点击某个操作
+        4. 观察报错
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: 填写系统、Python、浏览器、数据库目标等信息。
+      placeholder: |
+        OS:
+        Python:
+        Browser:
+        DB target:
+        Optional deps:
+  - type: textarea
+    id: verification
+    attributes:
+      label: Relevant logs or verification output
+      description: 粘贴关键日志、报错片段或你已经执行过的验证命令。
+      render: shell
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: 其他上下文、截图描述或相关链接。

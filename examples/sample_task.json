@@ -1,0 +1,73 @@
+{
+  "project_id": "battery-lab",
+  "task_id": "battery-demo",
+  "task_name": "Battery Formulation Goal Seeking Demo",
+  "target_y": 81.0,
+  "tolerance": 0.8,
+  "optimizer_backend": "builtin",
+  "acquisition_strategy": "goal_ucb",
+  "candidate_generator": "hybrid",
+  "optimizer_strategy": "adaptive_bo",
+  "model_zoo": [
+    "mean_baseline",
+    "linear",
+    "ridge_alpha_0.01",
+    "ridge_alpha_0.1",
+    "ridge_alpha_1.0",
+    "poly2_alpha_0.001",
+    "poly2_alpha_0.1",
+    "knn_3",
+    "knn_5",
+    "idw_power_1.0",
+    "idw_power_2.0",
+    "rbf_ls_0.75",
+    "rbf_ls_1.5",
+    "laplacian_ls_0.75",
+    "local_linear_bw_0.75"
+  ],
+  "batch_size": 4,
+  "initial_samples": 8,
+  "candidate_pool_size": 256,
+  "max_iterations": 8,
+  "exploration_weight": 0.45,
+  "diversity_weight": 0.2,
+  "random_seed": 11,
+  "variables": [
+    {
+      "name": "temperature",
+      "lower_bound": 40.0,
+      "upper_bound": 120.0,
+      "kind": "continuous"
+    },
+    {
+      "name": "mix_ratio",
+      "lower_bound": 0.1,
+      "upper_bound": 0.9,
+      "kind": "continuous"
+    },
+    {
+      "name": "curing_time",
+      "lower_bound": 1.0,
+      "upper_bound": 8.0,
+      "kind": "continuous"
+    }
+  ],
+  "constraints": [
+    {
+      "name": "temp_time_limit",
+      "coefficients": {
+        "temperature": 0.03,
+        "curing_time": 1.0
+      },
+      "upper_bound": 8.0
+    }
+  ],
+  "metadata": {
+    "demo_objective": {
+      "kind": "shifted_sphere",
+      "center": [86.0, 0.52, 4.2],
+      "weights": [0.015, 50.0, 1.8],
+      "offset": 81.0
+    }
+  }
+}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AutoLab 是面向实验与工业优化的自动设计平台，可将目标指标转化为可执行方案，并通过真实结果回流持续优化。"
+    />
+    <title id="pageTitle">AutoLab | Closed-loop Inverse Design Platform</title>
+    <link rel="stylesheet" href="/assets/demo.css" />
+  </head>
+  <body>
+    <div class="demo-shell">
+      <header class="topbar">
+        <a class="brand" href="#hero">
+          <span class="brand-mark"></span>
+          <span>
+            <strong>AutoLab</strong>
+            <small id="brandSubtitle">Closed-loop Inverse Design Platform</small>
+          </span>
+        </a>
+        <nav class="topnav">
+          <a id="navWorkflow" href="#workflow">流程</a>
+          <a id="navWorkspace" href="#workspace">实时演示</a>
+          <a id="navScenarios" href="#scenarios">场景</a>
+        </nav>
+        <div class="topbar-actions">
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button id="langZhBtn" class="lang-button active" type="button">中文</button>
+            <button id="langEnBtn" class="lang-button" type="button">EN</button>
+          </div>
+          <a id="topbarDashboardLink" class="ghost-link" href="/dashboard">进入工作台</a>
+        </div>
+      </header>
+
+      <main>
+        <section id="hero" class="hero">
+          <div class="hero-copy">
+            <p id="heroEyebrow" class="eyebrow">AutoLab · Closed-loop Inverse Design Platform</p>
+            <h1 id="heroTitle">面向实验与工业优化的自动设计平台</h1>
+            <p id="heroText" class="hero-text">
+              围绕目标性能、工艺指标或产出要求，AutoLab 会自动组织候选方案生成、执行交付、真实结果回流与模型更新，
+              让每一轮实验都更接近最优解。
+            </p>
+            <div class="hero-actions">
+              <a id="heroPrimaryLink" class="primary-link" href="#workflow">查看闭环流程</a>
+              <a id="heroSecondaryLink" class="secondary-link" href="/dashboard">打开真实工作台</a>
+            </div>
+            <div id="heroStats" class="hero-stats"></div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="orbital orbital-a"></div>
+            <div class="orbital orbital-b"></div>
+            <div class="orbital orbital-c"></div>
+            <div class="hero-core">
+              <span id="heroCoreLabel" class="core-label">AutoLab 循环</span>
+              <strong id="heroTargetValue">自适应循环</strong>
+              <small id="heroCoreText">生成候选方案 → 验证真实结果 → 更新模型 → 进入下一轮</small>
+            </div>
+            <div class="signal signal-a"></div>
+            <div class="signal signal-b"></div>
+            <div class="signal signal-c"></div>
+          </div>
+        </section>
+
+        <section id="problem" class="section problem-section">
+          <div class="section-head problem-head">
+            <p id="problemEyebrow" class="eyebrow">为什么需要 AutoLab</p>
+            <h2 id="problemTitle">试错贵，就不能靠盲试。</h2>
+          </div>
+          <div class="problem-grid">
+            <article class="problem-card problem-card-primary">
+              <span class="problem-index">A</span>
+              <h3 id="problem1Title">实验成本高，不能靠盲目试错</h3>
+              <p id="problem1Text">每一轮都要提高命中率。</p>
+            </article>
+            <article class="problem-card">
+              <span class="problem-index">B</span>
+              <h3 id="problem2Title">正向模型不稳定，单一模型不够</h3>
+              <p id="problem2Text">多模型与持续更新比单一模型更可靠。</p>
+            </article>
+            <article class="problem-card">
+              <span class="problem-index">C</span>
+              <h3 id="problem3Title">执行与结果回传不能再靠手工拼接</h3>
+              <p id="problem3Text">执行、回执和结果必须回到同一系统里。</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="workflow" class="section workflow-section">
+          <div class="section-head">
+            <p id="workflowEyebrow" class="eyebrow">AutoLab 工作方式</p>
+            <h2 id="workflowTitle">五步进入下一轮。</h2>
+          </div>
+          <div class="workflow-track">
+            <article class="workflow-step">
+              <span>1</span>
+              <h3 id="workflowStep1Title">定义目标指标</h3>
+              <p id="workflowStep1Text">设定目标、公差、约束与预算。</p>
+            </article>
+            <article class="workflow-step">
+              <span>2</span>
+              <h3 id="workflowStep2Title">生成候选方案</h3>
+              <p id="workflowStep2Text">生成下一批最值得验证的参数组合。</p>
+            </article>
+            <article class="workflow-step">
+              <span>3</span>
+              <h3 id="workflowStep3Title">执行实验或生产</h3>
+              <p id="workflowStep3Text">下发执行清单与执行包。</p>
+            </article>
+            <article class="workflow-step">
+              <span>4</span>
+              <h3 id="workflowStep4Title">回流真实结果</h3>
+              <p id="workflowStep4Text">回填结果并完成质量检查。</p>
+            </article>
+            <article class="workflow-step">
+              <span>5</span>
+              <h3 id="workflowStep5Title">更新并进入下一轮</h3>
+              <p id="workflowStep5Text">更新模型，继续逼近目标。</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="workspace" class="section workspace-section">
+          <div class="section-head">
+            <p id="workspaceEyebrow" class="eyebrow">当前实例运行视图</p>
+          </div>
+          <div id="workspaceEvidence" class="workspace-evidence"></div>
+          <div class="workspace-grid">
+            <article class="workspace-panel workspace-panel-wide">
+              <div class="panel-headline">
+                <div>
+                  <p id="panelOverviewEyebrow" class="eyebrow">实时概览</p>
+                  <h3 id="panelOverviewTitle">系统概览</h3>
+                </div>
+                <span id="overviewBadge" class="soft-chip">加载中</span>
+              </div>
+              <div id="overviewMetrics" class="overview-metrics"></div>
+            </article>
+
+            <article class="workspace-panel workspace-panel-wide">
+              <div class="panel-headline">
+                <div>
+                  <p id="panelConvergenceEyebrow" class="eyebrow">收敛轨迹</p>
+                  <h3 id="panelConvergenceTitle">目标收敛轨迹</h3>
+                </div>
+                <span id="convergenceBadge" class="soft-chip">等待数据</span>
+              </div>
+              <div id="convergencePanel" class="chart-block"></div>
+            </article>
+
+            <article class="workspace-panel workspace-panel-wide">
+              <div class="panel-headline">
+                <div>
+                  <p id="panelTaskEyebrow" class="eyebrow">演示任务</p>
+                  <h3 id="panelTaskTitle">任务视图</h3>
+                </div>
+              </div>
+              <div id="taskSpotlight" class="spotlight-block"></div>
+            </article>
+
+            <article class="workspace-panel workspace-panel-wide">
+              <div class="panel-headline">
+                <div>
+                  <p id="panelRunEyebrow" class="eyebrow">本轮执行</p>
+                  <h3 id="panelRunTitle">执行链与下一步建议</h3>
+                </div>
+              </div>
+              <div id="runSpotlight" class="spotlight-block"></div>
+            </article>
+
+            <article class="workspace-panel workspace-panel-wide">
+              <div class="panel-headline">
+                <div>
+                  <p id="panelSignalsEyebrow" class="eyebrow">系统信号</p>
+                  <h3 id="panelSignalsTitle">引擎、模型与交付</h3>
+                </div>
+              </div>
+              <div id="systemSignals" class="signal-grid"></div>
+            </article>
+          </div>
+          <div class="workspace-cta">
+            <a id="workspacePrimaryLink" class="primary-link" href="/dashboard">进入真实工作台演示</a>
+          </div>
+        </section>
+
+        <section id="scenarios" class="section scenario-section">
+          <div class="section-head">
+            <p id="scenariosEyebrow" class="eyebrow">应用场景</p>
+            <h2 id="scenariosTitle">适合高成本实验与工业优化</h2>
+          </div>
+          <div class="scenario-grid">
+            <article><h3 id="scenario1Title">材料与配方</h3><p id="scenario1Text">新材料、合金、电池、复合材料。</p></article>
+            <article><h3 id="scenario2Title">化工与工艺</h3><p id="scenario2Text">反应条件、工艺窗口、批次参数。</p></article>
+            <article><h3 id="scenario3Title">高成本实验</h3><p id="scenario3Text">高成本、长周期、低样本场景。</p></article>
+            <article><h3 id="scenario4Title">工业生产调参</h3><p id="scenario4Text">多设备、多批次、多保真度调参。</p></article>
+          </div>
+        </section>
+
+        <section class="section final-cta">
+          <p id="finalEyebrow" class="eyebrow">下一步</p>
+          <h2 id="finalTitle">进入工作台看真实流程</h2>
+          <div class="hero-actions">
+            <a id="finalPrimaryLink" class="primary-link" href="/dashboard">打开工作台</a>
+            <a id="finalSecondaryLink" class="secondary-link" href="#hero">返回顶部</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/assets/demo.js"></script>
+  </body>
+</html>
