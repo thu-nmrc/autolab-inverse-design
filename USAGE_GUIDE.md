@@ -8,7 +8,7 @@
 - API 与前端入口
 - run bundle / package 的语义
 
-如果你第一次接触项目，建议先看 [README.md](README.md)。如果你要做对外演示，优先看 [DEMO_GUIDE.md](DEMO_GUIDE.md)。
+如果你第一次接触项目，建议先看 [README.md](README.md)。
 
 ## 1. 常用命令
 
@@ -307,7 +307,6 @@ PYTHONPATH=src python3 -m uvicorn quant_inverse_system.api.app:create_app --fact
 
 ## 9. 进一步阅读
 
-- 演示流程：[DEMO_GUIDE.md](DEMO_GUIDE.md)
 - 算法设计：[ALGORITHM.md](ALGORITHM.md)
 - 当前边界：[CURRENT_LIMITS.md](CURRENT_LIMITS.md)
 - 常见问题：[FAQ.md](FAQ.md)
