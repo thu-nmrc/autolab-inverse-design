@@ -71,7 +71,7 @@ python3 -m pip install -r requirements-boosting.txt
 ```
 
 These models are optional. Without the extra dependencies, they remain visible in `/system/models` and the dashboard model catalog, but will be marked as unavailable and rejected from explicit `model_zoo` validation.
-In the current workspace snapshot, `xgb_regressor`, `lightgbm_regressor`, and `catboost_regressor` are all available. On a fresh macOS setup, install `libomp` first and then install `requirements-boosting.txt`.
+On a fresh macOS setup, install `libomp` first and then install `requirements-boosting.txt`.
 
 Recommended macOS sequence:
 

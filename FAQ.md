@@ -132,7 +132,6 @@ AutoLab 关注的是：
 
 - 页面里的“提升树模型”指的是可选的 boosting 系列模型
 - 默认核心模型层本身依赖 `scikit-learn`
-- 在当前 workspace 中，`xgb_regressor`、`lightgbm_regressor`、`catboost_regressor` 都已可用
 - 如果你在 macOS 上从零安装这组模型，先执行 `brew install libomp`，再安装 `requirements-boosting.txt`
 - 如果你只想跑服务和默认模型池：安装 `requirements-api.txt`
 - 如果你想跑仓库默认测试和本地开发：安装 `requirements-dev.txt`
@@ -245,4 +244,4 @@ AutoLab 关注的是：
 4. 更强 model zoo 与多目标 / 多保真优化
 5. 更完整的公开发布材料
 
-对外发布前的最后检查建议看 [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)。
+如果你想了解仓库的公开边界与后续方向，优先看 [CURRENT_LIMITS.md](CURRENT_LIMITS.md) 和 [ROADMAP.md](ROADMAP.md)。

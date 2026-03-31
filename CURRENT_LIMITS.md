@@ -7,7 +7,6 @@
 - [README.md](README.md)
 - [FAQ.md](FAQ.md)
 - [ROADMAP.md](ROADMAP.md)
-- [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)
 
 ## 1. 当前版本是什么
 
@@ -65,7 +64,7 @@ AutoLab 当前是一个：
 - 多保真度优化尚未落地
 - 更完整的不确定性校准仍未完成
 - 深度模型、PINN、图模型等高级 surrogate 尚未接入
-- 工业提升树可选模型默认不安装；在当前 workspace 中，`xgb_regressor`、`lightgbm_regressor`、`catboost_regressor` 都已可用。若你在 macOS 上从零安装这组依赖，先执行 `brew install libomp`，再安装 `requirements-boosting.txt`
+- 工业提升树可选模型默认不安装；若你在 macOS 上从零安装这组依赖，先执行 `brew install libomp`，再安装 `requirements-boosting.txt`
 
 ### 实验接入层
 

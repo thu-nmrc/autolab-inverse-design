@@ -8,8 +8,8 @@ cd "$ROOT_DIR"
 echo "[1/6] checking for hard-coded local absolute paths"
 if rg -n '/Users/gsdata/quant-inverse-system|/Users/gsdata/' \
   README.md REQUIREMENTS.md CONTRIBUTING.md CURRENT_LIMITS.md FAQ.md \
-  ALGORITHM.md RELEASE_NOTES_v0.1.0.md ARCHITECTURE.md USAGE_GUIDE.md \
-  ROADMAP.md POSITIONING.md SECURITY.md CHANGELOG.md \
+  ALGORITHM.md ARCHITECTURE.md USAGE_GUIDE.md \
+  ROADMAP.md SECURITY.md CHANGELOG.md \
   Makefile src; then
   echo "Found hard-coded local absolute paths."
   exit 1
@@ -28,11 +28,8 @@ files = [
     "CURRENT_LIMITS.md",
     "ALGORITHM.md",
     "ROADMAP.md",
-    "POSITIONING.md",
     "SECURITY.md",
     "CHANGELOG.md",
-    "RELEASE_CHECKLIST.md",
-    "RELEASE_NOTES_v0.1.0.md",
 ]
 pattern = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 missing = []
