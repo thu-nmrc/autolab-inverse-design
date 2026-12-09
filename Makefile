@@ -29,6 +29,7 @@ compile:
 check-frontend:
 	node --check src/quant_inverse_system/api/static/demo.js
 	node --check src/quant_inverse_system/api/static/dashboard.js
+	node --check src/quant_inverse_system/api/static/workspace.js
 
 demo-data:
 	mkdir -p data

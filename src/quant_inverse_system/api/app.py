@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -29,13 +30,25 @@ def create_app() -> "FastAPI":
 
     database_target = os.environ.get("QIS_DB_URL") or os.environ.get("QIS_DB_PATH", "./data/system.db")
     engine = OptimizationEngine(create_store(database_target))
-    app = FastAPI(title="Quant Inverse System", version="0.1.0")
+    bridges: List[Any] = []
+
+    @asynccontextmanager
+    async def lifespan(_app: "FastAPI"):
+        yield
+        for bridge in bridges:  # stop the local `agy acp` process, if the chat pane started one
+            await bridge.close()
+
+    app = FastAPI(title="Quant Inverse System", version="0.1.0", lifespan=lifespan)
     static_dir = Path(__file__).resolve().parent / "static"
     app.mount("/assets", StaticFiles(directory=str(static_dir)), name="assets")
 
+    from quant_inverse_system.api.workspace_routes import register_workspace_routes
+
+    bridges.append(register_workspace_routes(app, engine, static_dir))
+
     @app.get("/")
     def root() -> Dict[str, str]:
-        return {"message": "Quant Inverse System API", "demo": "/demo", "dashboard": "/dashboard"}
+        return {"message": "Quant Inverse System API", "demo": "/demo", "dashboard": "/dashboard", "workspace": "/workspace"}
 
     @app.get("/demo")
     def demo() -> "FileResponse":

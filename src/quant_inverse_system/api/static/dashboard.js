@@ -3357,41 +3357,29 @@ function renderModelMetrics() {
     el.modelMetrics.innerHTML = `<div class="empty-state">${escapeHtml(td("noModelMetrics"))}</div>`;
     return;
   }
+  const maxWeight = Math.max(...metrics.map((m) => Number(m.weight) || 0), 1e-6);
   el.modelMetrics.innerHTML = metrics
     .map(
-      (metric, index) => `
-        <div class="metric-row">
-          <div>
-            <strong>${index + 1}. ${escapeHtml(metric.model_name)}</strong>
-            <span class="tiny-note">MAE ${formatNumber(metric.mae)} · RMSE ${formatNumber(metric.rmse)}</span>
-            <span class="tiny-note">${escapeHtml(
-              `${state.lang === "zh" ? "校准比" : "Calibration ratio"} ${formatNumber(
-                metric.calibration_ratio,
-                3
-              )} · ${state.lang === "zh" ? "缩放" : "Scale"} ${formatNumber(
-                metric.std_scale,
-                3
-              )} · ${state.lang === "zh" ? "可靠度" : "Reliability"} ${formatNumber(
-                metric.reliability_score,
-                3
-              )}`
-            )}</span>
-            <span class="tiny-note">${escapeHtml(
-              `${state.lang === "zh" ? "状态" : "Status"} ${getCalibrationStatusLabel(metric.calibration_status)}`
-            )}</span>
-            <span class="tiny-note">${escapeHtml(
-              `1σ ${formatNumber(metric.interval_coverage_1sigma, 3)} · 2σ ${formatNumber(
-                metric.interval_coverage_2sigma,
-                3
-              )}`
-            )}</span>
-          </div>
-          <div>
-            <strong>${formatNumber(metric.weight, 3)}</strong>
-            <span class="tiny-note">${escapeHtml(state.lang === "zh" ? "权重" : "Weight")}</span>
+      (metric, index) => {
+        const pct = Math.min(100, Math.max(0, ((Number(metric.weight) || 0) / maxWeight) * 100));
+        return `
+        <div class="metric-row${index < 3 ? " metric-row-top" : ""}">
+          <div class="metric-row-main">
+            <div class="metric-row-head">
+              <strong>${index + 1}. ${escapeHtml(metric.model_name)}</strong>
+              <strong class="metric-weight">${formatNumber(metric.weight, 3)}</strong>
+            </div>
+            <div class="metric-bar"><span style="width:${pct.toFixed(1)}%"></span></div>
+            <div class="metric-chips">
+              <span>MAE ${formatNumber(metric.mae)}</span>
+              <span>RMSE ${formatNumber(metric.rmse)}</span>
+              <span>${escapeHtml(state.lang === "zh" ? "可靠度" : "Rel")} ${formatNumber(metric.reliability_score, 2)}</span>
+              <span>${escapeHtml(getCalibrationStatusLabel(metric.calibration_status))}</span>
+            </div>
           </div>
         </div>
-      `
+      `;
+      }
     )
     .join("");
 }

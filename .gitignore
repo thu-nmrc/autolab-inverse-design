@@ -15,7 +15,9 @@ venv/
 .env
 catboost_info/
 data/*.db
+data/*.workspace-chats.json
 data/drop/
+data/research/
 deliverables/*.pptx
 deliverables/gemini_ppt_test/
 *.sqlite

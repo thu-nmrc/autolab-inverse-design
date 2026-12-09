@@ -49,4 +49,4 @@ package-dir = {"" = "src"}
 where = ["src"]
 
 [tool.setuptools.package-data]
-"quant_inverse_system.api" = ["static/*"]
+"quant_inverse_system.api" = ["static/*", "data/*.csv"]

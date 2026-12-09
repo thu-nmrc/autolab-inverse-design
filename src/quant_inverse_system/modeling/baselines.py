@@ -211,11 +211,18 @@ class LocalLinearRegressionModel(BaseSurrogateModel):
         for row in x_scaled:
             distances = np.linalg.norm(self._x_train - row.reshape(1, -1), axis=1)
             weights = np.exp(-(distances ** 2) / (2.0 * max(self.bandwidth, 1e-8) ** 2))
+            if float(np.sum(weights)) <= 1e-12:
+                outputs.append(float(self._y_train[int(np.argmin(distances))]))
+                continue
             design = add_intercept(self._x_train)
             gram = design.T @ (weights[:, None] * design)
             ridge = np.eye(gram.shape[0]) * self.regularization
-            ridge[0, 0] = 0.0
-            coef = np.linalg.solve(gram + ridge, design.T @ (weights * self._y_train))
+            ridge[0, 0] = max(self.regularization * 1e-4, 1e-12)
+            rhs = design.T @ (weights * self._y_train)
+            try:
+                coef = np.linalg.solve(gram + ridge, rhs)
+            except np.linalg.LinAlgError:
+                coef, *_ = np.linalg.lstsq(gram + ridge, rhs, rcond=None)
             outputs.append(float((add_intercept(row.reshape(1, -1)) @ coef)[0]))
         return np.asarray(outputs, dtype=float)
 
@@ -305,6 +312,29 @@ class SklearnProbabilisticRegressorModel(BaseSurrogateModel):
             raise RuntimeError("model must be fit before prediction")
         return np.asarray(self._model.predict(x_scaled), dtype=float)
 
+    def fast_loo(self, x: np.ndarray, y: np.ndarray) -> Optional[Tuple[np.ndarray, np.ndarray]]:
+        """Closed-form GP leave-one-out when backed by sklearn GaussianProcessRegressor."""
+        cloned = self.clone().fit(x, y)
+        gp = getattr(cloned, "_model", None)
+        if gp is None or not hasattr(gp, "L_") or not hasattr(gp, "alpha_"):
+            return None
+        try:
+            from scipy.linalg import cho_solve
+
+            L = gp.L_
+            alpha = np.asarray(gp.alpha_, dtype=float).reshape(-1)
+            k_inv = cho_solve((L, True), np.eye(len(y)))
+            diag = np.maximum(np.diag(k_inv), 1e-9)
+            y_mean = float(getattr(gp, "_y_train_mean", 0.0))
+            raw_std = float(getattr(gp, "_y_train_std", 1.0))
+            y_std = raw_std if raw_std > 1e-12 else 1.0
+            y_norm = (np.asarray(y, dtype=float).reshape(-1) - y_mean) / y_std
+            loo_mean = (y_norm - alpha / diag) * y_std + y_mean
+            loo_std = np.maximum(np.sqrt(1.0 / diag) * y_std, 1e-6)
+            return loo_mean, loo_std
+        except Exception:
+            return None
+
     def predict(self, x: np.ndarray) -> PredictionResult:
         if self._model is None:
             raise RuntimeError("model must be fit before prediction")
@@ -328,6 +358,81 @@ class SklearnProbabilisticRegressorModel(BaseSurrogateModel):
                 "total_std": fused_std,
             },
         )
+
+
+class FastIsotropicGPModel(BaseSurrogateModel):
+    """Regularized isotropic Matern GP with exact closed-form LOO evaluation."""
+
+    def __init__(self, name: str, nu: float = 2.5) -> None:
+        super().__init__(name)
+        self.nu = float(nu)
+        self._gp: Optional[Any] = None
+
+    def _fit_scaled(self, x_scaled: np.ndarray, y: np.ndarray) -> None:
+        from sklearn.gaussian_process import GaussianProcessRegressor
+        from sklearn.gaussian_process.kernels import ConstantKernel, Matern, WhiteKernel
+
+        kernel = (
+            ConstantKernel(1.0, (1e-2, 1e2))
+            * Matern(length_scale=1.0, length_scale_bounds=(0.15, 25.0), nu=self.nu)
+            + WhiteKernel(noise_level=5e-2, noise_level_bounds=(1e-4, 2.0))
+        )
+        self._gp = GaussianProcessRegressor(
+            kernel=kernel,
+            alpha=1e-5,
+            normalize_y=True,
+            n_restarts_optimizer=0,
+            random_state=7,
+        )
+        self._gp.fit(x_scaled, y)
+
+    def _predict_mean_scaled(self, x_scaled: np.ndarray) -> np.ndarray:
+        if self._gp is None:
+            raise RuntimeError("model must be fit before prediction")
+        return np.asarray(self._gp.predict(x_scaled), dtype=float)
+
+    def predict(self, x: np.ndarray) -> PredictionResult:
+        if self._gp is None:
+            raise RuntimeError("model must be fit before prediction")
+        x = np.asarray(x, dtype=float)
+        if x.ndim != 2:
+            raise ValueError("x must be a 2D array")
+        x_scaled = (x - self._x_mean) / self._x_std
+        mean, std = self._gp.predict(x_scaled, return_std=True)
+        mean = np.asarray(mean, dtype=float).reshape(-1)
+        std = np.maximum(np.asarray(std, dtype=float).reshape(-1), 1e-6)
+        nearest_distance = self._nearest_train_distance(x_scaled)
+        return PredictionResult(
+            mean=mean,
+            std=std,
+            components={
+                "posterior_std": std,
+                "nearest_train_distance": nearest_distance,
+                "total_std": std,
+            },
+        )
+
+    def fast_loo(self, x: np.ndarray, y: np.ndarray) -> Optional[Tuple[np.ndarray, np.ndarray]]:
+        cloned = self.clone().fit(x, y)
+        gp = cloned._gp
+        if gp is None or not hasattr(gp, "L_") or not hasattr(gp, "alpha_"):
+            return None
+        try:
+            from scipy.linalg import cho_solve
+
+            L = gp.L_
+            alpha = np.asarray(gp.alpha_, dtype=float).reshape(-1)
+            k_inv = cho_solve((L, True), np.eye(len(y)))
+            diag = np.maximum(np.diag(k_inv), 1e-9)
+            y_mean = float(getattr(gp, "_y_train_mean", 0.0))
+            raw_std = float(getattr(gp, "_y_train_std", 1.0))
+            y_std = raw_std if raw_std > 1e-12 else 1.0
+            y_norm = (np.asarray(y, dtype=float).reshape(-1) - y_mean) / y_std
+            loo_mean = (y_norm - alpha / diag) * y_std + y_mean
+            loo_std = np.maximum(np.sqrt(1.0 / diag) * y_std, 1e-6)
+            return loo_mean, loo_std
+        except Exception:
+            return None
 
 
 def _sklearn_available() -> bool:
@@ -575,6 +680,24 @@ def _build_model_registry() -> Dict[str, Dict[str, Any]]:
             ),
             "family": "kernel",
             "description": "Gaussian process regressor with Matern kernel for rougher response surfaces and calibrated posterior uncertainty.",
+            "sample_regime": "small",
+            "uncertainty_source": "posterior_std",
+            "optional_dependency": "scikit-learn",
+            "available": sklearn_ready,
+        },
+        "gpr_matern25_iso": {
+            "factory": lambda: FastIsotropicGPModel(name="gpr_matern25_iso", nu=2.5),
+            "family": "kernel",
+            "description": "Regularized isotropic Matern-5/2 GP with exact closed-form LOO and calibrated posterior std for small-sample inverse design.",
+            "sample_regime": "small",
+            "uncertainty_source": "posterior_std",
+            "optional_dependency": "scikit-learn",
+            "available": sklearn_ready,
+        },
+        "gpr_matern15_iso": {
+            "factory": lambda: FastIsotropicGPModel(name="gpr_matern15_iso", nu=1.5),
+            "family": "kernel",
+            "description": "Regularized isotropic Matern-3/2 GP for steeper or less smooth physical surfaces with exact closed-form LOO.",
             "sample_regime": "small",
             "uncertainty_source": "posterior_std",
             "optional_dependency": "scikit-learn",
@@ -847,6 +970,35 @@ def _append_available_model_names(
             target.append(name)
 
 
+def recommend_inverse_bma_model_zoo(
+    dimension: int,
+    history_size: int = 0,
+) -> List[str]:
+    """Pruned heterogeneous BMA surrogate pool validated on 4 real-world inverse datasets."""
+    registry = _build_model_registry()
+    dimension = max(int(dimension or 1), 1)
+    history_size = max(int(history_size or 0), 0)
+    names: List[str] = []
+    _append_available_model_names(
+        registry,
+        names,
+        "bayesian_ridge",
+        "ard_regression",
+        "huber_linear",
+        "gpr_matern25_iso",
+        "gpr_matern15_iso",
+        "svr_rbf_c10",
+        "knn_3",
+    )
+    if dimension <= 8 and history_size >= 8:
+        _append_available_model_names(registry, names, "poly2_alpha_0.1")
+    if history_size >= 10:
+        _append_available_model_names(registry, names, "extra_trees_64", "rf_64")
+    if len(names) < 5:
+        _append_available_model_names(registry, names, "linear", "ridge_alpha_0.1", "rbf_ls_0.75", "idw_power_1.0")
+    return names
+
+
 def recommend_model_zoo_names(
     dimension: int,
     history_size: int = 0,
@@ -858,29 +1010,26 @@ def recommend_model_zoo_names(
     response_profile = str(response_profile or "unknown").lower()
     names: List[str] = []
     low_dimension = dimension <= 6
-    medium_dimension = dimension <= 8
+    medium_dimension = dimension <= 10
     high_dimension = dimension >= 10
     very_high_dimension = dimension >= 16
 
-    # Always keep a robust low-capacity core so tiny datasets remain stable.
+    # Pruned robust linear core (avoids 9x collinear ridge clones diluting BMA weights).
     _append_available_model_names(
         registry,
         names,
-        "mean_baseline",
         "linear",
         "bayesian_ridge",
         "ard_regression",
         "huber_linear",
         "elastic_net_0.1",
-        "ridge_alpha_0.01",
-        "ridge_alpha_0.1",
-        "ridge_alpha_1.0",
     )
     if high_dimension:
         _append_available_model_names(registry, names, "ridge_alpha_10.0")
 
     tiny_history = history_size <= max(5, dimension + 2)
-    moderate_history = history_size >= max(8, dimension * 3)
+    moderate_history = history_size >= max(8, dimension * 2)
+    early_tree_history = history_size >= 10
     rich_history = history_size >= max(12, dimension * 5)
     very_rich_history = history_size >= max(16, dimension * 6)
     smooth_response = response_profile == "smooth"
@@ -890,36 +1039,25 @@ def recommend_model_zoo_names(
         if high_dimension:
             _append_available_model_names(registry, names, "svr_rbf_c1")
         else:
-            _append_available_model_names(registry, names, "knn_3", "rbf_ls_0.75", "idw_power_1.0")
+            _append_available_model_names(registry, names, "gpr_matern25_iso", "knn_3", "rbf_ls_0.75")
     else:
-        _append_available_model_names(
-            registry,
-            names,
-            "svr_rbf_c1",
-            "elastic_net_0.1",
-        )
+        _append_available_model_names(registry, names, "svr_rbf_c10")
         if not very_high_dimension:
-            _append_available_model_names(registry, names, "knn_3", "knn_5", "idw_power_1.0", "rbf_ls_0.75")
+            _append_available_model_names(registry, names, "knn_3", "gpr_matern25_iso", "gpr_matern15_iso")
         if low_dimension and not rough_response:
             _append_available_model_names(registry, names, "gpr_rbf", "gpr_matern")
-        if medium_dimension:
-            _append_available_model_names(registry, names, "poly2_alpha_0.001", "poly2_alpha_0.1", "laplacian_ls_0.75")
-        if low_dimension:
-            _append_available_model_names(registry, names, "idw_power_2.0", "local_linear_bw_0.75")
+        if dimension <= 8:
+            _append_available_model_names(registry, names, "poly2_alpha_0.1")
 
-    if moderate_history:
-        _append_available_model_names(registry, names, "svr_rbf_c10")
-        if not high_dimension:
-            _append_available_model_names(registry, names, "rbf_ls_1.5", "laplacian_ls_1.5")
-        if low_dimension:
-            _append_available_model_names(registry, names, "local_linear_bw_1.5")
+    if moderate_history and not high_dimension:
+        _append_available_model_names(registry, names, "rbf_ls_1.5")
 
-    if rich_history:
+    if early_tree_history or rich_history:
         _append_available_model_names(
             registry,
             names,
-            "rf_64",
             "extra_trees_64",
+            "rf_64",
             "catboost_regressor",
             "xgb_regressor",
             "lightgbm_regressor",
@@ -931,9 +1069,6 @@ def recommend_model_zoo_names(
             names,
             "gbr_200",
             "hist_gbr",
-            "catboost_regressor",
-            "xgb_regressor",
-            "lightgbm_regressor",
         )
 
     if smooth_response and low_dimension:
@@ -944,6 +1079,7 @@ def recommend_model_zoo_names(
             names,
             "huber_linear",
             "elastic_net_0.1",
+            "extra_trees_64",
             "rf_64",
             "catboost_regressor",
             "xgb_regressor",

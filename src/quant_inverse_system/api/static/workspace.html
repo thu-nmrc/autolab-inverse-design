@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoLab 工作空间 | 多领域真实实测逆向设计</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/assets/workspace.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <strong>AutoLab 工作空间</strong>
+          <span id="caseKind" class="real-pill" title="公开真实实验室实测数据集历史回放，非模拟生成">真实实测</span>
+        </div>
+        <div class="top-actions">
+          <select id="sessionSelect" class="session-select" aria-label="选择实测回放会话"></select>
+          <button id="newSessionBtn" class="btn btn-primary" type="button">换起跑数据</button>
+          <a class="btn btn-ghost" href="/demo">介绍页</a>
+          <a class="btn btn-ghost" href="/dashboard">工作台</a>
+        </div>
+      </header>
+
+      <div class="split">
+        <main class="left" id="leftPane" aria-label="闭环流程">
+          <nav id="caseSwitcher" class="case-switcher" aria-label="切换开源实测案例"></nav>
+
+          <div id="notice" class="notice" role="status" hidden></div>
+
+          <div id="empty" class="empty" hidden>
+            <h2 id="emptyTitle">AutoLab 真实实验逆向设计回放</h2>
+            <p id="emptyDesc">4 个跨学科开源真实实验室数据集（3D 打印超材料 / 机器人 HPLC / 导电薄膜 / 高强混凝土）· 精简异构 BMA 集成 · 30-seed 5 级逆向基准验证</p>
+            <button id="emptyStartBtn" class="btn btn-primary btn-lg" type="button">开始实测回放</button>
+          </div>
+
+          <div id="workspace" hidden>
+            <section id="caseBrief" class="card brief-card" aria-label="案例背景与约束"></section>
+
+            <section class="kpis" id="kpis" aria-label="任务概览"></section>
+
+            <section class="card chart-card" aria-labelledby="convTitle">
+              <div class="card-head">
+                <div class="chart-head-left">
+                  <h2 id="convTitle">收敛轨迹（MPa）</h2>
+                  <label class="chart-toggle">
+                    <input id="toggleBaseline" type="checkbox" checked />
+                    <span>显示同起点随机对照</span>
+                  </label>
+                </div>
+                <div class="legend" aria-hidden="true">
+                  <span><i class="lg lg-obs"></i><span id="legendObserved">实验室实测</span></span>
+                  <span><i class="lg lg-pred"></i>预测 ±σ</span>
+                  <span><i class="lg lg-best"></i>AutoLab 最优</span>
+                  <span id="randomLegend"><i class="lg lg-rand"></i>随机对照最优</span>
+                  <span id="targetLegend"><i class="lg lg-band"></i>目标区</span>
+                </div>
+              </div>
+              <div id="convChart" class="chart-wrap"></div>
+            </section>
+
+            <section class="card replay" aria-label="轮次回放">
+              <div class="replay-row">
+                <div class="replay-ctl">
+                  <button id="prevRound" class="btn btn-ghost btn-icon" type="button" aria-label="上一轮">‹</button>
+                  <button id="playBtn" class="btn btn-ghost btn-sm" type="button">▶ 回放</button>
+                  <button id="nextRound" class="btn btn-ghost btn-icon" type="button" aria-label="下一轮">›</button>
+                </div>
+                <div id="roundChips" class="round-chips" role="tablist" aria-label="轮次"></div>
+              </div>
+              <div id="stageTabs" class="stage-tabs" role="tablist" aria-label="流程阶段"></div>
+            </section>
+
+            <section id="stagePanel" class="card stage-panel" role="tabpanel" aria-live="polite"></section>
+
+            <section id="tracePanel" class="card trace" aria-label="溯源"></section>
+          </div>
+        </main>
+
+        <aside class="right" id="chatPane" aria-label="AI 对话">
+          <div class="chat-head">
+            <div class="chat-title">
+              <h2>AutoLab 助手</h2>
+              <span id="chatStatus" class="status-pill" data-state="unknown">检测中</span>
+            </div>
+            <button id="chatReset" class="btn btn-ghost btn-sm" type="button">新对话</button>
+          </div>
+
+          <div class="chat-history">
+            <select id="chatHistory" class="session-select" aria-label="选择历史对话">
+              <option value="">对话历史</option>
+            </select>
+          </div>
+
+          <details id="ctxCard" class="ctx">
+            <summary>
+              <span class="ctx-label">上下文</span>
+              <span id="ctxChips" class="ctx-chips"></span>
+            </summary>
+            <pre id="ctxText" class="ctx-text"></pre>
+          </details>
+
+          <div id="chatLog" class="chat-log" role="log" aria-live="polite"></div>
+
+          <div class="quick" id="quick"></div>
+
+          <form id="chatForm" class="chat-form">
+            <textarea id="chatInput" rows="2" placeholder="提问当前候选参数、模型权重、5 级逆向基准对比，或残差分析…" aria-label="向助手提问"></textarea>
+            <div class="chat-form-actions">
+              <button id="chatStop" class="btn btn-ghost btn-sm" type="button" hidden>停止</button>
+              <button id="chatSend" class="btn btn-primary btn-sm" type="submit">发送</button>
+            </div>
+          </form>
+        </aside>
+      </div>
+    </div>
+
+    <div id="chartTip" class="chart-tip" hidden></div>
+    <script src="/assets/workspace.js?v=multi-case-v2"></script>
+  </body>
+</html>
