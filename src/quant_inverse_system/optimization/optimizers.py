@@ -299,6 +299,8 @@ def _candidate_selection_score(
     epistemic = _diagnostic_values(diagnostics, "epistemic_std")
 
     score = base_score + config.diversity_weight * diversity
+    if len(chosen_points) > 0 and diversity < 1e-6:
+        score -= 1e6
     if len(hit_probability):
         score += 0.15 * float(hit_probability[index])
     if len(expected_gap):

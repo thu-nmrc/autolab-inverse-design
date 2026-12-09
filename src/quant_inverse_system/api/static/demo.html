@@ -5,210 +5,372 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="AutoLab 是面向实验与工业优化的自动设计平台，可将目标指标转化为可执行方案，并通过真实结果回流持续优化。"
+      content="AutoLab：面向高成本真实实验的闭环目标逆向设计平台。用小样本多模型协作与不确定性探索，把目标规格直接变成下一轮最值得做的实验。"
     />
-    <title id="pageTitle">AutoLab | Closed-loop Inverse Design Platform</title>
-    <link rel="stylesheet" href="/assets/demo.css" />
+    <title>AutoLab | 闭环目标逆向设计平台</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/assets/demo.css?v=editorial-v1" />
   </head>
   <body>
-    <div class="demo-shell">
-      <header class="topbar">
+    <header class="topbar">
+      <div class="topbar-inner">
         <a class="brand" href="#hero">
-          <span class="brand-mark"></span>
-          <span>
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">
             <strong>AutoLab</strong>
-            <small id="brandSubtitle">Closed-loop Inverse Design Platform</small>
+            <small>Closed-loop Inverse Design</small>
           </span>
         </a>
-        <nav class="topnav">
-          <a id="navWorkflow" href="#workflow">流程</a>
-          <a id="navWorkspace" href="#workspace">实时演示</a>
-          <a id="navScenarios" href="#scenarios">场景</a>
+        <nav class="topnav" aria-label="主导航">
+          <a href="#paradigm">为什么逆向</a>
+          <a href="#workflow">闭环机制</a>
+          <a href="#evidence">实测基准</a>
+          <a href="#architecture">系统分层</a>
+          <a href="#roadmap">已交付与路线</a>
         </nav>
-        <div class="topbar-actions">
-          <div class="lang-switch" role="group" aria-label="Language switcher">
-            <button id="langZhBtn" class="lang-button active" type="button">中文</button>
-            <button id="langEnBtn" class="lang-button" type="button">EN</button>
-          </div>
-          <a id="topbarDashboardLink" class="ghost-link" href="/dashboard">进入工作台</a>
+        <div class="top-actions">
+          <a class="btn btn-ghost" href="/dashboard">任务控制台</a>
+          <a class="btn btn-primary" href="/workspace">进入实测工作空间</a>
         </div>
-      </header>
+      </div>
+    </header>
 
-      <main>
-        <section id="hero" class="hero">
+    <main>
+      <!-- Hero -->
+      <section id="hero" class="hero">
+        <div class="container hero-grid">
           <div class="hero-copy">
-            <p id="heroEyebrow" class="eyebrow">AutoLab · Closed-loop Inverse Design Platform</p>
-            <h1 id="heroTitle">面向实验与工业优化的自动设计平台</h1>
-            <p id="heroText" class="hero-text">
-              围绕目标性能、工艺指标或产出要求，AutoLab 会自动组织候选方案生成、执行交付、真实结果回流与模型更新，
-              让每一轮实验都更接近最优解。
+            <p class="eyebrow">AutoLab · Closed-loop Inverse Design</p>
+            <h1>把目标性能规格，<br />直接变成下一轮最值得做的 4 次实验</h1>
+            <p class="hero-lede">
+              真实研发里，实验贵、周期长，往往不是“越大越好”，而是要精准卡进目标窗口。AutoLab 用小样本异构模型集成与不确定性探索，从每一轮真实实验反馈里持续逼近目标。
             </p>
             <div class="hero-actions">
-              <a id="heroPrimaryLink" class="primary-link" href="#workflow">查看闭环流程</a>
-              <a id="heroSecondaryLink" class="secondary-link" href="/dashboard">打开真实工作台</a>
+              <a class="btn btn-primary btn-lg" href="/workspace">打开真实实验工作空间</a>
+              <a class="btn btn-secondary btn-lg" href="#evidence">查看 30 次实测基准</a>
             </div>
-            <div id="heroStats" class="hero-stats"></div>
-          </div>
-          <div class="hero-visual" aria-hidden="true">
-            <div class="orbital orbital-a"></div>
-            <div class="orbital orbital-b"></div>
-            <div class="orbital orbital-c"></div>
-            <div class="hero-core">
-              <span id="heroCoreLabel" class="core-label">AutoLab 循环</span>
-              <strong id="heroTargetValue">自适应循环</strong>
-              <small id="heroCoreText">生成候选方案 → 验证真实结果 → 更新模型 → 进入下一轮</small>
+            <div class="hero-pillars">
+              <div class="pillar">
+                <span class="pillar-no">01</span>
+                <div>
+                  <strong>双侧目标逆向</strong>
+                  <p>直接建模物理响应，精准命中目标公差带</p>
+                </div>
+              </div>
+              <div class="pillar">
+                <span class="pillar-no">02</span>
+                <div>
+                  <strong>多模型 BMA 协作</strong>
+                  <p>闭式 LOO 高斯过程 + 树模型 + 鲁棒线性</p>
+                </div>
+              </div>
+              <div class="pillar">
+                <span class="pillar-no">03</span>
+                <div>
+                  <strong>公开真数据实证</strong>
+                  <p>4 领域真实实验室回测，87.5% vs 随机 50.8%</p>
+                </div>
+              </div>
             </div>
-            <div class="signal signal-a"></div>
-            <div class="signal signal-b"></div>
-            <div class="signal signal-c"></div>
           </div>
-        </section>
 
-        <section id="problem" class="section problem-section">
-          <div class="section-head problem-head">
-            <p id="problemEyebrow" class="eyebrow">为什么需要 AutoLab</p>
-            <h2 id="problemTitle">试错贵，就不能靠盲试。</h2>
-          </div>
-          <div class="problem-grid">
-            <article class="problem-card problem-card-primary">
-              <span class="problem-index">A</span>
-              <h3 id="problem1Title">实验成本高，不能靠盲目试错</h3>
-              <p id="problem1Text">每一轮都要提高命中率。</p>
-            </article>
-            <article class="problem-card">
-              <span class="problem-index">B</span>
-              <h3 id="problem2Title">正向模型不稳定，单一模型不够</h3>
-              <p id="problem2Text">多模型与持续更新比单一模型更可靠。</p>
-            </article>
-            <article class="problem-card">
-              <span class="problem-index">C</span>
-              <h3 id="problem3Title">执行与结果回传不能再靠手工拼接</h3>
-              <p id="problem3Text">执行、回执和结果必须回到同一系统里。</p>
-            </article>
-          </div>
-        </section>
+          <aside class="hero-card" aria-label="实测回放概览">
+            <div class="hero-card-head">
+              <span class="live-dot">真实实验室回测 · 30 次独立种子</span>
+              <span class="hero-card-sub">预算：8 初始 + 6×4 = 32 次</span>
+            </div>
+            <div id="heroCaseBars" class="hero-bars"></div>
+            <div class="hero-loop-strip" aria-label="闭环节奏">
+              <span>01 读实测</span>
+              <i>→</i>
+              <span>02 多模型评分</span>
+              <i>→</i>
+              <span>03 选 4 组不重复</span>
+              <i>→</i>
+              <span>04 核对反馈 ↺</span>
+            </div>
+            <div class="hero-card-foot">
+              <span id="heroLiveSummary">正在加载本地实例状态…</span>
+              <a href="/workspace">直接上手体验 →</a>
+            </div>
+          </aside>
+        </div>
+      </section>
 
-        <section id="workflow" class="section workflow-section">
+      <!-- 01 Paradigm comparison (Lab World style 3-column contrast) -->
+      <section id="paradigm" class="section">
+        <div class="container">
           <div class="section-head">
-            <p id="workflowEyebrow" class="eyebrow">AutoLab 工作方式</p>
-            <h2 id="workflowTitle">五步进入下一轮。</h2>
+            <p class="eyebrow rule"><span>01 · What Is Inverse Design</span><span>范式对比</span></p>
+            <h2>逆向设计，不是凭经验盲试，<br />也不只是单向“求最大值”</h2>
+            <p class="section-lede">
+              材料、化工与仪器调参的大量真实需求是“刚好达标”——头盔太脆扛不住、太硬太重；混凝土太低不安全、太高白花水泥钱；仪器信号太弱测不到、太强过载失真。
+            </p>
           </div>
-          <div class="workflow-track">
-            <article class="workflow-step">
-              <span>1</span>
-              <h3 id="workflowStep1Title">定义目标指标</h3>
-              <p id="workflowStep1Text">设定目标、公差、约束与预算。</p>
-            </article>
-            <article class="workflow-step">
-              <span>2</span>
-              <h3 id="workflowStep2Title">生成候选方案</h3>
-              <p id="workflowStep2Text">生成下一批最值得验证的参数组合。</p>
-            </article>
-            <article class="workflow-step">
-              <span>3</span>
-              <h3 id="workflowStep3Title">执行实验或生产</h3>
-              <p id="workflowStep3Text">下发执行清单与执行包。</p>
-            </article>
-            <article class="workflow-step">
-              <span>4</span>
-              <h3 id="workflowStep4Title">回流真实结果</h3>
-              <p id="workflowStep4Text">回填结果并完成质量检查。</p>
-            </article>
-            <article class="workflow-step">
-              <span>5</span>
-              <h3 id="workflowStep5Title">更新并进入下一轮</h3>
-              <p id="workflowStep5Text">更新模型，继续逼近目标。</p>
-            </article>
-          </div>
-        </section>
 
-        <section id="workspace" class="section workspace-section">
+          <div class="paradigm-grid">
+            <article class="para-card">
+              <div class="para-tag">传统方式</div>
+              <h3>正交表 / 人工盲试</h3>
+              <p class="para-summary">事先铺好参数网格，批量做完再挑最接近的。</p>
+              <dl class="para-dl">
+                <div><dt>面对高维参数</dt><dd>4~7 维组合爆炸，32 次实验大海捞针</dd></div>
+                <div><dt>反馈利用</dt><dd>靠人肉复盘，上一轮结果难以实时改下一轮</dd></div>
+                <div><dt>4 案例 32 次达标率</dt><dd class="num-muted">50.8%（随机对照均值）</dd></div>
+              </dl>
+            </article>
+
+            <article class="para-card">
+              <div class="para-tag">常规优化</div>
+              <h3>标准单向黑盒优化（BO）</h3>
+              <p class="para-summary">把目标硬写成最大化 <code>-|y − y*|</code>，套用常规单模型寻优。</p>
+              <dl class="para-dl">
+                <div><dt>物理失真</dt><dd>绝对值在目标点折出尖角，平滑代理容易欠拟合</dd></div>
+                <div><dt>单模型风险</dt><dd>遇到未知数据形态（平滑 vs 断崖）易选错模型</dd></div>
+                <div><dt>4 案例 32 次达标率</dt><dd class="num-mid">75.0%（- |y−y*| GP-EI）</dd></div>
+              </dl>
+            </article>
+
+            <article class="para-card para-card-accent">
+              <div class="para-tag para-tag-accent">AutoLab 逆向闭环</div>
+              <h3>物理代理 + 目标采集 + 多模型协作</h3>
+              <p class="para-summary">直接拟合真实物理量 <code>y(x)</code>，靠多模型权重与不确定性主动探路。</p>
+              <dl class="para-dl">
+                <div><dt>保留物理规律</dt><dd>不破坏响应面平滑性，显式量化预测均值与 <code>±σ</code></dd></div>
+                <div><dt>防单模型押错</dt><dd>GP、随机树、SVR、鲁棒线性按交叉验证动态配权</dd></div>
+                <div><dt>4 案例 32 次达标率</dt><dd class="num-win">87.5%（4 领域综合第 1）</dd></div>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 Closed-loop workflow & 3-state human-in-the-loop -->
+      <section id="workflow" class="section section-alt">
+        <div class="container">
           <div class="section-head">
-            <p id="workspaceEyebrow" class="eyebrow">当前实例运行视图</p>
+            <p class="eyebrow rule"><span>02 · Closed-Loop Workflow</span><span>六步闭环</span></p>
+            <h2>不假设预测一开始就准，<br />每一步都用真实结果核对</h2>
+            <p class="section-lede">
+              小样本早期，模型通过相对排序与不确定性 <code>±σ</code> 找到最有潜力的方向，同时把 4 个候选分散到不同区域探路；每轮实测回填后立刻核对残差并重算权重。
+            </p>
           </div>
-          <div id="workspaceEvidence" class="workspace-evidence"></div>
-          <div class="workspace-grid">
-            <article class="workspace-panel workspace-panel-wide">
-              <div class="panel-headline">
-                <div>
-                  <p id="panelOverviewEyebrow" class="eyebrow">实时概览</p>
-                  <h3 id="panelOverviewTitle">系统概览</h3>
-                </div>
-                <span id="overviewBadge" class="soft-chip">加载中</span>
-              </div>
-              <div id="overviewMetrics" class="overview-metrics"></div>
-            </article>
 
-            <article class="workspace-panel workspace-panel-wide">
-              <div class="panel-headline">
-                <div>
-                  <p id="panelConvergenceEyebrow" class="eyebrow">收敛轨迹</p>
-                  <h3 id="panelConvergenceTitle">目标收敛轨迹</h3>
-                </div>
-                <span id="convergenceBadge" class="soft-chip">等待数据</span>
-              </div>
-              <div id="convergencePanel" class="chart-block"></div>
+          <div class="steps-grid">
+            <article class="step-card">
+              <span class="step-no">01</span>
+              <h3>定义规格与边界</h3>
+              <p>设定目标值、允许公差、参数物理上下界与轮次预算。</p>
             </article>
-
-            <article class="workspace-panel workspace-panel-wide">
-              <div class="panel-headline">
-                <div>
-                  <p id="panelTaskEyebrow" class="eyebrow">演示任务</p>
-                  <h3 id="panelTaskTitle">任务视图</h3>
-                </div>
-              </div>
-              <div id="taskSpotlight" class="spotlight-block"></div>
+            <article class="step-card">
+              <span class="step-no">02</span>
+              <h3>数据体检与去重</h3>
+              <p>合并重复实验取中位数、剔除异常与重复参数，确保训练集干净。</p>
             </article>
-
-            <article class="workspace-panel workspace-panel-wide">
-              <div class="panel-headline">
-                <div>
-                  <p id="panelRunEyebrow" class="eyebrow">本轮执行</p>
-                  <h3 id="panelRunTitle">执行链与下一步建议</h3>
-                </div>
-              </div>
-              <div id="runSpotlight" class="spotlight-block"></div>
+            <article class="step-card">
+              <span class="step-no">03</span>
+              <h3>异构模型自动打分</h3>
+              <p>闭式 LOO 与分层 CV 评估 8~10 个模型，Softmax-BMA 集中权重。</p>
             </article>
-
-            <article class="workspace-panel workspace-panel-wide">
-              <div class="panel-headline">
-                <div>
-                  <p id="panelSignalsEyebrow" class="eyebrow">系统信号</p>
-                  <h3 id="panelSignalsTitle">引擎、模型与交付</h3>
-                </div>
-              </div>
-              <div id="systemSignals" class="signal-grid"></div>
+            <article class="step-card">
+              <span class="step-no">04</span>
+              <h3>乐观探索 + 防扎堆</h3>
+              <p><code>goal_ucb</code> 兼顾接近目标与探索潜力，硬去重保证 4 个候选互不重复。</p>
+            </article>
+            <article class="step-card">
+              <span class="step-no">05</span>
+              <h3>实测执行与回填</h3>
+              <p>实验室按推荐参数测试，回填真实测量结果与原始溯源记录。</p>
+            </article>
+            <article class="step-card">
+              <span class="step-no">06</span>
+              <h3>核对残差再迭代</h3>
+              <p>对比预测 <code>±σ</code> 与实测残差，刷新模型权重并进入下一轮。</p>
             </article>
           </div>
-          <div class="workspace-cta">
-            <a id="workspacePrimaryLink" class="primary-link" href="/dashboard">进入真实工作台演示</a>
-          </div>
-        </section>
 
-        <section id="scenarios" class="section scenario-section">
+          <div class="tri-state" aria-label="每轮核对后的三种流转">
+            <div class="tri-item tri-ok">
+              <span class="tri-badge">达标通过</span>
+              <strong>实测落入目标公差带</strong>
+              <p>任务达标结束，保留全轮次模型权重、候选打分与 CSV/实验溯源。</p>
+            </div>
+            <div class="tri-item tri-mid">
+              <span class="tri-badge">残差收敛</span>
+              <strong>持续更新地图，推进下一轮</strong>
+              <p>新实测修正局部偏差，代理模型自动把更高权重交给更契合该物理规律的家族。</p>
+            </div>
+            <div class="tri-item tri-warn">
+              <span class="tri-badge">高不确定探路</span>
+              <strong>显式标出风险，请研究者把关</strong>
+              <p>样本稀缺或处于信号死区时，明确标注 <code>±σ</code> 探索范围与高风险提示，不假装精准。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 Real Lab Evidence (Interactive 4-case benchmark explorer) -->
+      <section id="evidence" class="section">
+        <div class="container">
           <div class="section-head">
-            <p id="scenariosEyebrow" class="eyebrow">应用场景</p>
-            <h2 id="scenariosTitle">适合高成本实验与工业优化</h2>
+            <p class="eyebrow rule"><span>03 · Real Lab Evidence</span><span>4 个公开真实实验室数据集</span></p>
+            <h2>不用模拟器自嗨：<br />全部在真实实验室实测池上同起点检验</h2>
+            <p class="section-lede">
+              全部 4 个案例均来自顶刊或公开发表的真实物理实验数据，经严格去重、中位数抗异常清洗与双侧内点校验。点选任意案例查看 30 次独立回测，并一键进入工作空间亲自跑一轮。
+            </p>
           </div>
-          <div class="scenario-grid">
-            <article><h3 id="scenario1Title">材料与配方</h3><p id="scenario1Text">新材料、合金、电池、复合材料。</p></article>
-            <article><h3 id="scenario2Title">化工与工艺</h3><p id="scenario2Text">反应条件、工艺窗口、批次参数。</p></article>
-            <article><h3 id="scenario3Title">高成本实验</h3><p id="scenario3Text">高成本、长周期、低样本场景。</p></article>
-            <article><h3 id="scenario4Title">工业生产调参</h3><p id="scenario4Text">多设备、多批次、多保真度调参。</p></article>
-          </div>
-        </section>
 
-        <section class="section final-cta">
-          <p id="finalEyebrow" class="eyebrow">下一步</p>
-          <h2 id="finalTitle">进入工作台看真实流程</h2>
-          <div class="hero-actions">
-            <a id="finalPrimaryLink" class="primary-link" href="/dashboard">打开工作台</a>
-            <a id="finalSecondaryLink" class="secondary-link" href="#hero">返回顶部</a>
-          </div>
-        </section>
-      </main>
-    </div>
+          <div id="evidenceTabs" class="case-tabs" role="tablist" aria-label="选择实测案例"></div>
 
-    <script src="/assets/demo.js"></script>
+          <div id="evidenceDetail" class="evidence-card">
+            <div class="evidence-left">
+              <div class="ev-badges">
+                <span id="evBadge" class="badge-ok">真实实测</span>
+                <span id="evDomain" class="badge-muted"></span>
+              </div>
+              <h3 id="evTitle">加载真实案例数据…</h3>
+              <p id="evTarget" class="ev-target"></p>
+              <p id="evMeaning" class="ev-meaning"></p>
+              <div id="evMeta" class="ev-meta"></div>
+              <div class="ev-actions">
+                <a id="evRunLink" class="btn btn-primary" href="/workspace">在工作空间运行这个案例 →</a>
+                <a id="evDataLink" class="btn btn-ghost" href="#" target="_blank" rel="noopener noreferrer">开放数据</a>
+                <a id="evPaperLink" class="btn btn-ghost" href="#" target="_blank" rel="noopener noreferrer">原始论文</a>
+              </div>
+            </div>
+            <div class="evidence-right">
+              <div class="ladder-head">
+                <strong>30 次独立回测对比（同样只测 32 个样品）</strong>
+                <span>达标成功率 · 中位误差</span>
+              </div>
+              <div id="evLadder" class="ladder-rows"></div>
+              <p class="ladder-note">
+                注：所有方法使用完全相同的 8 个初始样本与 6 轮 × 4 条实验预算；每个案例均通过零重复、物理非负与双侧内点数据体检。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 Architecture -->
+      <section id="architecture" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow rule"><span>04 · System Architecture</span><span>清晰分层</span></p>
+            <h2>科研大脑专注“下一轮测什么”，<br />质检与执行层各司其职</h2>
+            <p class="section-lede">
+              AutoLab 把科学决策、数据质量守门和实验台账拆成清晰解耦的三层——既能今天在浏览器里服务人工实验，也为未来对接自动化机器人执行层留好标准接口。
+            </p>
+          </div>
+
+          <div class="arch-stack">
+            <article class="arch-layer">
+              <div class="arch-label">
+                <span>Layer 01</span>
+                <strong>交互与科研助手层</strong>
+              </div>
+              <div class="arch-chips">
+                <span>双栏闭环工作空间 <code>/workspace</code></span>
+                <span>多项目实验台账 <code>/dashboard</code></span>
+                <span>本地流式 AI 助手（自动附带轮次、候选与基准上下文）</span>
+                <span>全链路 JSON 溯源</span>
+              </div>
+            </article>
+
+            <article class="arch-layer arch-layer-core">
+              <div class="arch-label">
+                <span>Layer 02</span>
+                <strong>逆向决策引擎层</strong>
+              </div>
+              <div class="arch-chips">
+                <span>精简异构模型池（闭式 LOO Matérn GP · ExtraTrees · RF · SVR · BayesianRidge）</span>
+                <span>校准 Softmax-BMA 权重</span>
+                <span>目标采集 <code>goal_ucb</code> / <code>goal_pi</code> / <code>thompson</code></span>
+                <span>批内多样性 + 强去重选批</span>
+              </div>
+            </article>
+
+            <article class="arch-layer">
+              <div class="arch-label">
+                <span>Layer 03</span>
+                <strong>数据守门与执行接入层</strong>
+              </div>
+              <div class="arch-chips">
+                <span><code>audit_case_pool</code> 强制体检（零重复 · 非负 · 双侧内点）</span>
+                <span>SQLite 实验审计与运行记录</span>
+                <span>REST API 与标准执行交付包</span>
+                <span>可扩展对接自动化设备 / Physical AI 执行层</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 Honest Delivered vs Planned (inspired by Lab World) -->
+      <section id="roadmap" class="section">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow rule"><span>05 · Today & Next</span><span>边界与演进</span></p>
+            <h2>今天已经交付什么，<br />接下来按证据推进什么</h2>
+            <p class="section-lede">
+              把已经跑通的能力和正在演进的方向分清楚，每一项升级都在隔离基准和真实数据上验证通过后再上线。
+            </p>
+          </div>
+
+          <div class="roadmap-grid">
+            <article class="road-card road-done">
+              <div class="road-head">
+                <span class="road-dot"></span>
+                <h3>已交付 · 今天就能运行</h3>
+              </div>
+              <ul>
+                <li><strong>升级版异构 BMA 代理引擎</strong>：各向同性 Matérn GP 闭式 LOO + 树模型 + 鲁棒线性，单轮拟合 0.2~1.0 秒。</li>
+                <li><strong>4 个跨学科真实实验室闭环案例</strong>：3D 防撞结构、机器人 HPLC、导电薄膜、C50 混凝土，均过强制去重与中位数清洗。</li>
+                <li><strong>30 次独立种子 5 级逆向基准</strong>：对比随机盲试、常规 BO、贪心前向与单模型，平均达标率 87.5%。</li>
+                <li><strong>双栏工作空间 + 本地 AI 助手</strong>：实时收敛轨迹、模型权重散点、<code>±σ</code> 残差核对与带上下文流式问答。</li>
+                <li><strong>完整任务控制台与审计台账</strong>：支持自定义项目、任务、执行包导出与结果回填。</li>
+              </ul>
+            </article>
+
+            <article class="road-card road-next">
+              <div class="road-head">
+                <span class="road-dot"></span>
+                <h3>演进中 · 下一阶段目标</h3>
+              </div>
+              <ul>
+                <li><strong>首次达标后“继续精调验证”</strong>：命中目标区间后允许继续追跑一轮，验证复现稳定性并压低误差。</li>
+                <li><strong>多目标与物理先验增强</strong>：支持带成本/性能权衡的帕累托逆向优化，以及对偏态/零膨胀响应的变换建模。</li>
+                <li><strong>统一 CLI 与 MCP 工具管线</strong>：让 AI 助手在人工审批门禁下直接查任务、审候选、触发体检与回填。</li>
+                <li><strong>对接真实实验室执行层</strong>：将 AutoLab 科学决策闭环接入自动化配液、打印与检测设备，形成端到端自主实验。</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="final-banner">
+            <div>
+              <h3>亲自在真实实验室数据上跑一轮闭环</h3>
+              <p id="finalStats">4 个真实数据集已就绪 · 选定案例后，从 8 个初始实测出发，点击“揭示实测”逐轮验证。</p>
+            </div>
+            <div class="final-actions">
+              <a class="btn btn-primary btn-lg" href="/workspace">进入实测工作空间</a>
+              <a class="btn btn-secondary btn-lg" href="/dashboard">打开任务控制台</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>AutoLab · Closed-loop Inverse Design Platform</span>
+        <span class="footer-links">
+          <a href="/workspace">实测工作空间</a>
+          <a href="/dashboard">任务控制台</a>
+          <a href="/docs">API 文档</a>
+        </span>
+      </div>
+    </footer>
+
+    <script src="/assets/demo.js?v=editorial-v1"></script>
   </body>
 </html>
